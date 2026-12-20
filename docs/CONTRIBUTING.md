@@ -5,7 +5,7 @@ Thanks for your interest. This is a small offline-first vault tool, so contribut
 ## Getting set up
 
 ```bash
-git clone --recurse-submodules https://github.com/{your-handle}/knowledge-management.git
+git clone https://github.com/{your-handle}/knowledge-management.git
 cd knowledge-management
 
 bash scripts/setup-km.sh   # idempotent — installs deps and Python venv
@@ -13,7 +13,7 @@ source env.sh               # activate project environment
 bash scripts/verify-km.sh  # confirm install
 ```
 
-`tests/lib/` contains BATS submodules. If you cloned without `--recurse-submodules`, run `git submodule update --init --recursive` before running the test suite.
+`tests/lib/` vendors bats-core, bats-support and bats-assert (plain files, no submodules: the repo is SHA-256 and cannot reference SHA-1 submodule commits). To update one, replace its directory with the upstream release tree and note the version in the commit message.
 
 ## Running tests
 

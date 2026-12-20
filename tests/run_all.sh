@@ -17,7 +17,7 @@ BATS="${SCRIPT_DIR}/lib/bats-core/bin/bats"
 
 if [[ ! -x "$BATS" ]]; then
     echo "ERROR: bats not found at ${BATS}" >&2
-    echo "Run: git submodule update --init --recursive" >&2
+    echo "tests/lib/ is vendored in the repo; restore it with: git checkout -- tests/lib" >&2
     exit 1
 fi
 

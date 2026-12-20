@@ -37,7 +37,7 @@ Setup auto-detects the OS and its package manager (`apt` / `pacman` / `brew`); p
 > **Fork first.** On GitHub: fork this repo, then go to your fork's **Settings → General → Repository name** and rename it to `{your-github-handle}-knowledge-management`. Clone *your fork*, not this repo, so `okm sync` pushes to your private copy.
 
 ```bash
-git clone --recurse-submodules <your-fork-url> ~/projects/knowledge-management
+git clone <your-fork-url> ~/projects/knowledge-management
 cd ~/projects/knowledge-management
 export OBSIDIAN_VAULT="$HOME/my-vault"   # optional; default: repo root
 bash scripts/setup-km.sh && source env.sh && bash scripts/verify-km.sh
