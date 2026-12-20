@@ -261,6 +261,21 @@ git add .gitattributes && git commit -m "configure git-crypt"
 
 ---
 
+## Post-quantum status
+
+What holds against a future quantum attacker, and where that stops (checked Dec 2026):
+
+| Layer | Status |
+|---|---|
+| Git objects | ✅ SHA-256 (`git rev-parse --show-object-format`), git's strongest hash. SHA-1 repos are archived, not pushed. |
+| SSH transport | ✅ Post-quantum key exchange: OpenSSH 10+ negotiates `mlkem768x25519-sha256` (ML-KEM, FIPS 203, paired with X25519) with GitHub by default. To refuse any classical fallback, add `Host github.com` / `KexAlgorithms mlkem768x25519-sha256` to `~/.ssh/config`. Check: `ssh -vT git@github.com 2>&1 \| grep 'kex: algorithm'`. |
+| git-crypt, key-file mode (above) | ✅ AES-256 symmetric key. Move the key file only over a post-quantum channel (e.g. `scp` with the config above), never by email. |
+| git-crypt, GPG mode (`git-crypt add-gpg-user`) | ❌ Wraps the key with RSA/ECC. Avoid; use the key file. |
+| SSH login key | ❌ ed25519, classical. GitHub and OpenSSH offer no post-quantum key type yet. |
+| Commit signatures | ❌ None: GitHub offers no post-quantum signing. |
+
+---
+
 ## Offline Mode
 
 | Tool | Enforcement |
